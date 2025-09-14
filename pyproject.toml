@@ -1,0 +1,15 @@
+[project]
+name = "articles-crawler"
+version = "0.1.0"
+description = "Simple tools for crawler articles"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.23.0",
+  "pillow>=7.1.2",
+  "beautifulsoup4>=4.9.3",
+  "pandas>=2.1.0"
+]
+
+[tool.setuptools.packages.find]
+include = ["src/*"]
+exclude = ["data"]
