@@ -3,10 +3,10 @@ import traceback
 import pandas as pd
 import os
 
-from src.news.common import NewsAdapter
-from src.utils.time import format_timestamp, get_start_date_ts, get_end_date_ts
-from src.news.vnexpress import VnexpressAdapter
-from src.news.tuoitre import TuoitreAdapter
+from .common import NewsAdapter
+from ..utils.time import format_timestamp, get_start_date_ts, get_end_date_ts
+from .vnexpress import VnexpressAdapter
+from .tuoitre import TuoitreAdapter
 
 class CrawlerCfg:
   def __init__(self, category: str, keywords: list[str], start_date: int, end_date: int, directory: str):
