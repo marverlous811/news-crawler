@@ -32,29 +32,34 @@ class TuoitreAdapter(NewsAdapter):
     return list_link
 
   def load_content_news_from_page(self, path: str):
-    endpoint = f"https://tuoitre.vn{path}"
-    content = get_content_from_site(endpoint)
-    date_div = content.find("div", class_="detail-time")
-    date = date_div.find("div").get_text(strip=True)
-    ts = date_to_timestamp(date)
-    title = content.find("h1", class_="detail-title").get_text(strip=True)
-    description = get_text_from_tag(content.find("h2", class_="detail-sapo"))
+    try:
+      endpoint = f"https://tuoitre.vn{path}"
+      content = get_content_from_site(endpoint)
+      date_div = content.find("div", class_="detail-time")
+      date = date_div.find("div").get_text(strip=True)
+      ts = date_to_timestamp(date)
+      title = content.find("h1", class_="detail-title").get_text(strip=True)
+      description = get_text_from_tag(content.find("h2", class_="detail-sapo"))
 
-    detail = content.find("div", class_="detail-content")
-    paragraphs = detail.find_all("p")
-    paragraphs_content = ""
-    for p in paragraphs:
-      paragraphs_content += get_text_from_tag(p) + " "
+      detail = content.find("div", class_="detail-content")
+      paragraphs = detail.find_all("p")
+      paragraphs_content = ""
+      for p in paragraphs:
+        paragraphs_content += get_text_from_tag(p) + " "
 
-    obj = {
-      "date": date,
-      "ts": ts,
-      "title": title,
-      "description": description,
-      "paragraphs": paragraphs_content
-    }
+      obj = {
+        "date": date,
+        "ts": ts,
+        "title": title,
+        "description": description,
+        "paragraphs": paragraphs_content
+      }
 
-    return News.from_json(obj)
+      return News.from_json(obj)
+    except Exception as e:
+      print(e)
+      traceback.print_exc()
+      return None
     
   def name(self) -> str:
     return "tuoitre"

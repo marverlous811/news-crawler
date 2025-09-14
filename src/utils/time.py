@@ -36,3 +36,12 @@ def get_end_date_ts(date_str: str):
   return int(end_dt.timestamp())
   
   
+def get_prev_week_date(date_str: str):
+  dt = datetime.strptime(date_str, "%d/%m/%Y")
+  prev_week_dt = dt - timedelta(days=7)
+  return prev_week_dt.strftime("%d/%m/%Y")
+
+def get_yesterday_date(date_str: str):
+  dt = datetime.strptime(date_str, "%d/%m/%Y")
+  yesterday_dt = dt - timedelta(days=1)
+  return yesterday_dt.strftime("%d/%m/%Y")
